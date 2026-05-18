@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gestor de tareas</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="brand-text">
+            <div class="brand-title">Gestor de tareas - Virginia Fernández Méndez</div>
+            <div class="brand-subtitle">Organiza tu día con foco y claridad</div>
+          </div>
+        </div>
+        <a class="link" href="/dashboard.html" id="go-dashboard">Ir al panel</a>
+      </header>
+
+      <main class="auth">
+        <section class="card">
+          <div class="tabs" role="tablist" aria-label="Autenticación">
+            <button class="tab is-active" type="button" data-tab="login" role="tab">
+              Iniciar sesión
+            </button>
+            <button class="tab" type="button" data-tab="register" role="tab">
+              Registrarse
+            </button>
+          </div>
+
+          <div class="pad">
+            <div id="flash" class="flash" hidden></div>
+
+            <!-- SOLO LOGIN -->
+            <form id="login-form" class="form" autocomplete="on" novalidate>
+              <label class="field">
+                <span class="label">Usuario</span>
+                <input name="username" placeholder="Introduce tu usuario" required />
+              </label>
+
+              <label class="field">
+                <span class="label">Contraseña</span>
+                <input name="password" type="password" placeholder="••••••••" required />
+              </label>
+
+              <button class="btn primary" type="submit">Acceder al panel</button>
+
+
+            </form>
+
+            <!-- SOLO REGISTRO -->
+            <form id="register-form" class="form" autocomplete="on" novalidate hidden>
+              <label class="field">
+                <span class="label">Usuario</span>
+                <input name="username" placeholder="Elige un usuario" required />
+              </label>
+
+              <label class="field">
+                <span class="label">Email</span>
+                <input name="email" type="email" placeholder="tucorreo@ejemplo.com" required />
+              </label>
+
+              <label class="field">
+                <span class="label">Contraseña</span>
+                <input
+                  name="password"
+                  type="password"
+                  placeholder="Mínimo 6 caracteres"
+                  minlength="6"
+                  required
+                />
+              </label>
+
+              <button class="btn primary" type="submit">Crear cuenta</button>
+
+
+            </form>
+          </div>
+
+          <footer class="foot">
+            <span>Hecho por Virginia Fernández Méndez</span>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Panel · Gestor de tareas</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <header class="dashbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="brand-text">
+            <div class="brand-title">Centro de tareas · Virginia Fernández Méndez</div>
+            <div class="brand-subtitle">Gestiona tus tareas de manera sencilla</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="userpill" id="user-pill" title="Usuario conectado">—</div>
+          <button class="btn ghost" id="logout" type="button">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <main class="dash2">
+        <!-- IZQUIERDA: Lista de tareas -->
+        <section class="panel panel-list">
+          <div class="panel-head row">
+            <div>
+              <h2 class="h2">Lista de tareas</h2>
+            </div>
+            <button class="btn ghost" id="refresh" type="button">Actualizar</button>
+          </div>
+
+          <div id="flash" class="flash" hidden></div>
+
+          <div class="list-area">
+            <div id="tasks" class="tasks" aria-live="polite"></div>
+
+            <div id="empty" class="empty" hidden>
+              <div class="empty-title">Aún no tienes tareas</div>
+              <div class="empty-sub">Crea una nueva tarea desde el panel derecho.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DERECHA: Crear nueva tarea -->
+        <aside class="panel panel-form">
+          <div class="panel-head">
+            <h2 class="h2">Crear nueva tarea</h2>
+            <p class="sub">Añade título, descripción y fecha límite.</p>
+          </div>
+
+          <form id="task-form" class="form compact" novalidate>
+            <label class="field">
+              <span class="label">Título</span>
+              <input name="title" placeholder="Ej. Preparar informe mensual" required />
+            </label>
+
+            <label class="field">
+              <span class="label">Descripción</span>
+              <textarea
+                name="description"
+                rows="4"
+                placeholder="Añade información adicional..."
+                required
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span class="label">Fecha límite</span>
+              <input name="deadline" type="date" required />
+            </label>
+
+            <button class="btn primary" type="submit">Crear tarea</button>
+          </form>
+
+          <div class="stats2" id="mini-stats">
+            <div class="stat">
+              <div class="stat-k">Total</div>
+              <div class="stat-v" id="s-total">0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-k">Próximas</div>
+              <div class="stat-v" id="s-soon">0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-k">Vencidas</div>
+              <div class="stat-v" id="s-overdue">0</div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="pagefoot">
+        <span>Gestor de tareas · Virginia Fernández Méndez</span>
+      </footer>
+    </div>
+
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
